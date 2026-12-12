@@ -350,6 +350,32 @@ do_start(){
         done 3<<< "$( LC_ALL=C iw dev | grep Interface | awk '{print $2}' )"
     fi
     # - BUG FIX: wifi powersaving mode }}}
+    # Restore Elive priority pins if needed {{{
+    if [[ ! -s /etc/apt/preferences.d/10-elive_priority.pref ]] ; then
+        mkdir -p /etc/apt/preferences.d
+        cat << 'EOF' > /etc/apt/preferences.d/10-elive_priority.pref
+Package:             *
+Pin:                 release o=Elive
+Pin-Priority:        1500
+
+Package:             *:i386
+Pin:                 release o=Elive
+Pin-Priority:        1500
+
+### We don't have our own linux package (with reiser4) built for i386, and it has dependency problems, this pin priority solves it:
+Package:             linux-headers-4.19.0-5-common
+Pin:                 release o=Elive
+Architecture:        i386
+Pin-Priority:        500
+
+Package:             linux*
+Pin:                 release o=Elive
+Architecture:        amd64
+Pin-Priority:        500
+EOF
+    fi
+
+    # - }}}
 
 
 
