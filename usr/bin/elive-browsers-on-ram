@@ -189,7 +189,10 @@ do_configure(){
                     echo "Vivaldi"
                     ;;
             esac
-        done  | guitool_list --height=200 --mode checklist --text "$message_select_browsers" --separator " " --column "Enable" --column "ID" --column "Web Browser" --print-column=2 --hide-column=2  2>/dev/null || echo cancel )"
+        done  | guitool_list --height=200 --mode checklist --text "$message_select_browsers" --column "Enable" --column "ID" --column "Web Browser" --print-column=2 --hide-column=2  2>/dev/null )" || result="cancel"
+        if [[ "$result" != "cancel" ]] ; then
+            result="${result//$'\n'/ }"
+        fi
     fi
     # create a dummy conf
     rm -f "$HOME/.config/psd/psd.conf" 1>/dev/null 2>&1 || true
