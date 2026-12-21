@@ -143,7 +143,7 @@ do_configure(){
     # no browsers available? just exit
     if [[ -z "${#_browsers[@]}" ]] ; then
         if ! ((is_quiet)) ; then
-            $guitool --error --text="$( eval_gettext "No browsers found. Install your preferred Web browser, such as Google Chrome, Chromium, or Firefox, from the package manager in Elive." )"
+            guitool error "$( eval_gettext "No browsers found. Install your preferred Web browser, such as Google Chrome, Chromium, or Firefox, from the package manager in Elive." )"
         fi
         exit
     fi
@@ -189,7 +189,7 @@ do_configure(){
                     echo "Vivaldi"
                     ;;
             esac
-        done  | $guitool --height="200" --list --checklist --text="$message_select_browsers" --separator=" " --column="Enable" --column="ID" --column="Web Browser" --print-column=2 --hide-column=2  2>/dev/null || echo cancel )"
+        done  | guitool_list --height=200 --mode checklist --text "$message_select_browsers" --separator " " --column "Enable" --column "ID" --column "Web Browser" --print-column=2 --hide-column=2  2>/dev/null || echo cancel )"
     fi
     # create a dummy conf
     rm -f "$HOME/.config/psd/psd.conf" 1>/dev/null 2>&1 || true
@@ -200,7 +200,7 @@ do_configure(){
         exit
     fi
     if [[ -z "$result" ]] ; then
-        $guitool --error --text="$( eval_gettext "No browsers selected for RAM mode. Aborting..." )"
+        guitool error "$( eval_gettext "No browsers selected for RAM mode. Aborting..." )"
         do_disable
         exit
     fi
@@ -262,7 +262,7 @@ main(){
     fi
 
     if ! systemctl --user list-dependencies 1>/dev/null 2>&1 ; then
-        $guitool --error --text="$( eval_gettext "Failed to connect to your Systemctl user session. Please log back into your desktop or restart the computer." )"
+        guitool error "$( eval_gettext "Failed to connect to your Systemctl user session. Please log back into your desktop or restart the computer." )"
         exit
     fi
 
@@ -274,7 +274,7 @@ main(){
             exit
         fi
 
-        if $guitool --question --text="$( eval_gettext "Do you want to enable the feature of Browsers under RAM? This feature will make your browser's slightly faster and especially it will protect your hard disks increasing their lifespan." )" ; then
+        if guitool question "$( eval_gettext "Do you want to enable the feature of Browsers under RAM? This feature will make your browser's slightly faster and especially it will protect your hard disks increasing their lifespan." )" ; then
             do_configure
         else
             do_disable

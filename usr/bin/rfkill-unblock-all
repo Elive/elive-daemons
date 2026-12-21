@@ -55,7 +55,7 @@ if laptop-detect ; then
                     # notify
                     if ! ((is_user_notified)) && [[ -n "$DISPLAY" ]] ; then
                         if grep -Fqs "boot=live" /proc/cmdline ; then
-                            zenity --warning --text="$( eval_gettext "Your Wi-Fi is disabled by hardware. You can activate it from its switch, or with his keyboard hotkey; this can differ between models but is typically labeled." )"
+                            guitool warning "$( eval_gettext "Your Wi-Fi is disabled by hardware. You can activate it from its switch, or with his keyboard hotkey; this can differ between models but is typically labeled." )"
                         else
                             #el_warning "Wifi is disabled. You can activate it from the interruptor, switch or a keyboard hotkey."
                             el_notify normal wifi "$( eval_gettext "Wi-Fi is disabled" )" "$( eval_gettext "You can activate it with the laptop switch or its keyboard hotkey." )"

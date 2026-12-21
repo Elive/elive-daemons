@@ -156,10 +156,9 @@ touchscreen_configure_and_apply(){
     # used when the device only has a touchscreen (no synaptics touchpad driver)
     local result
     if ((is_configure)) ; then
-        result="$( yad --form --center --image-on-top --image=input-touchpad \
-            --title="Touchpad Configurator" \
-            --text="$( eval_gettext "The Amazing Touchpad Configurator for Elive" )" \
-            --field="$( eval_gettext "Activate touchscreen" )":CHK ${conf_touchscreen_activated} \
+        result="$( guitool --image-on-top --image=input-touchpad --title="Touchpad Configurator" form \
+            "$( eval_gettext "The Amazing Touchpad Configurator for Elive" )" \
+            "check|$( eval_gettext "Activate touchscreen" )|${conf_touchscreen_activated}" \
             $NULL )"
         if [[ -z "$result" ]] ; then
             el_debug "canceled by the user"
@@ -285,7 +284,7 @@ main(){
             return
         fi
         if laptop-detect ; then
-            $guitool --error --text="$( eval_gettext "No touchpad hardware was detected. If you have it, try using a different kernel to see if it includes a better driver." )"
+            guitool error "$( eval_gettext "No touchpad hardware was detected. If you have it, try using a different kernel to see if it includes a better driver." )"
         fi
         exit
     fi
@@ -345,27 +344,26 @@ main(){
 
     # WARNING: if you change the order you need to change the order of the next get confs too!
     if ((is_configure)) ; then
-        result="$( yad --form --center --image-on-top --image=input-touchpad \
-            --title="Touchpad Configurator" \
-            --text="$( eval_gettext "The Amazing Touchpad Configurator for Elive" )" \
-            --field="$( eval_gettext "Activate touchpad surface" )":CHK $conf_touchpad_activated \
-            --field="$( eval_gettext "Disable the touchpad taps while using the keyboard" )":CHK $conf_taps_disabled_while_typing \
-            --field="$( eval_gettext "And disable the touchpad movements too" )":CHK $conf_movement_disabled_while_typing \
-            --field="$( eval_gettext "Time to wait before re-enabling, in seconds" )":NUM "${conf_taps_disabled_while_typing_seconds}!0.0..4.0!0.1!1" \
-            --field="$( eval_gettext "Emulate the other 2 mouse buttons by tapping on the top corners" )":CHK ${conf_emulate_click_corners} \
-            --field="$( eval_gettext "Emulate the other mouse clicks tapping with multiple fingers" )":CHK ${conf_emulate_click_multifinger} \
-            --field="$( eval_gettext "Double tap to lock your mouse drag until the next tap" )":CHK ${conf_locked_drags} \
-            --field="$( eval_gettext "Disable movement in the bottom edge area" )":CHK ${conf_bottom_area_disabled} \
-            --field="$( eval_gettext "Reduce horizontal active area in %" )":SCL "${conf_horiz_area_reduction_percent}!0..30!1!0" \
-            --field="$( eval_gettext "Scroll by dragging the side edges" )":CHK ${conf_scroll_edges} \
-            --field="$( eval_gettext "Scroll by swiping with two fingers" )":CHK ${conf_scroll_fingers} \
-            --field="$( eval_gettext "Natural/inverted scrolling (Mac mode)" )":CHK ${conf_scroll_natural} \
-            --field="$( eval_gettext "Continue moving cursor while finger stays in corner" )":CHK ${conf_scroll_staying} \
-            --field="$( eval_gettext "Minimum speed" )":NUM "${conf_speed_min}!0.0..10!0.02!2" \
-            --field="$( eval_gettext "Maximum speed" )":NUM "${conf_speed_max}!0.1..30!0.02!2" \
-            --field="$( eval_gettext "Acceleration speed" )":NUM "${conf_speed_accel}!0.001..2.0!0.0002!5" \
-            --field="$( eval_gettext "Double tap drag timeout (ms)" )":NUM "${conf_locked_drags_timeout}!0..5000!10!0" \
-            --field="$( eval_gettext "Activate touchscreen" )":CHK ${conf_touchscreen_activated} \
+        result="$( guitool --image-on-top --image=input-touchpad --title="Touchpad Configurator" form \
+            "$( eval_gettext "The Amazing Touchpad Configurator for Elive" )" \
+            "check|$( eval_gettext "Activate touchpad surface" )|${conf_touchpad_activated}" \
+            "check|$( eval_gettext "Disable the touchpad taps while using the keyboard" )|${conf_taps_disabled_while_typing}" \
+            "check|$( eval_gettext "And disable the touchpad movements too" )|${conf_movement_disabled_while_typing}" \
+            "number|$( eval_gettext "Time to wait before re-enabling, in seconds" )|${conf_taps_disabled_while_typing_seconds}!0.0..4.0!0.1!1" \
+            "check|$( eval_gettext "Emulate the other 2 mouse buttons by tapping on the top corners" )|${conf_emulate_click_corners}" \
+            "check|$( eval_gettext "Emulate the other mouse clicks tapping with multiple fingers" )|${conf_emulate_click_multifinger}" \
+            "check|$( eval_gettext "Double tap to lock your mouse drag until the next tap" )|${conf_locked_drags}" \
+            "check|$( eval_gettext "Disable movement in the bottom edge area" )|${conf_bottom_area_disabled}" \
+            "scale|$( eval_gettext "Reduce horizontal active area in %" )|${conf_horiz_area_reduction_percent}!0..30!1!0" \
+            "check|$( eval_gettext "Scroll by dragging the side edges" )|${conf_scroll_edges}" \
+            "check|$( eval_gettext "Scroll by swiping with two fingers" )|${conf_scroll_fingers}" \
+            "check|$( eval_gettext "Natural/inverted scrolling (Mac mode)" )|${conf_scroll_natural}" \
+            "check|$( eval_gettext "Continue moving cursor while finger stays in corner" )|${conf_scroll_staying}" \
+            "number|$( eval_gettext "Minimum speed" )|${conf_speed_min}!0.0..10!0.02!2" \
+            "number|$( eval_gettext "Maximum speed" )|${conf_speed_max}!0.1..30!0.02!2" \
+            "number|$( eval_gettext "Acceleration speed" )|${conf_speed_accel}!0.001..2.0!0.0002!5" \
+            "number|$( eval_gettext "Double tap drag timeout (ms)" )|${conf_locked_drags_timeout}!0..5000!10!0" \
+            "check|$( eval_gettext "Activate touchscreen" )|${conf_touchscreen_activated}" \
             $NULL )"
         #--field="$( eval_gettext "" )":CHK ${conf_locked_drags}
         #--field="$( eval_gettext "Improve this tool" )":FBTN

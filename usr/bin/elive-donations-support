@@ -59,7 +59,7 @@ main(){
         esac
 
         # don't ask, just redirect
-        zenity --info --text="$message_ask_for_donation"
+        guitool info "$message_ask_for_donation"
 
         web-launcher "https://www.elivecd.org/donate/?id=system-xdg-$(basename $0)" &
         cmd_edit_startup_applications="scite ~/.e16/startup-applications.list"
